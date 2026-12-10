@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061341-1B40-ThreeLabelYangBaxterTwistedSSEPNonconjugacy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every $L\\ge 4$ and every $f\\in\\operatorname{Sym}(X)$, the Markov matrices $M_{\\check r}$ and $M_f$ are not similar. Equivalently, no invertible real matrix $S$ indexed by the configurations satisfies\n$$\nS M_{\\check r}=M_f S.\n$$",
+          "title": "Nonconjugacy of the three-label Yang–Baxter model to twisted SSEP for rings of length at least four",
+          "value": "The result would establish a distinction between the Markov dynamics from this set-theoretical Yang–Baxter solution and all three-label twisted exclusion processes on longer rings."
+        },
+        "zh": {
+          "statement": "证明对每个 $L\\ge 4$ 和每个 $f\\in\\operatorname{Sym}(X)$，马尔可夫矩阵 $M_{\\check r}$ 与 $M_f$ 均不相似。等价地，不存在以构型为指标的可逆实矩阵 $S$ 使得\n$$\nS M_{\\check r}=M_f S.\n$$",
+          "title": "至少四格点的三标签 Yang–Baxter 模型与扭转对称简单排斥过程不共轭",
+          "value": "该结论将说明，对更长的周期环，这个集合论 Yang–Baxter 解产生的马尔可夫动力学与所有三标签扭转排斥过程均有区别。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mathieu Dabrowski",
+          "Loïc Poulain d’Andecy",
+          "Eric Ragoucy"
+        ],
+        "locator": "§6.2, Remark 6.3, printed and PDF p. 22. The last sentence announces the result for $L>2$. The preceding calculation proves the case $L=3$, leaving $L\\ge 4$ to this problem.",
+        "path": "README.md",
+        "prior_credit": "Dabrowski, Poulain d’Andecy and Ragoucy prove nonconjugacy at $L=3$ in §6.2, p. 22. The model from equation (6.12) has $7$ sectors. The twisted SSEP has $10$, $5$ or $3$ sectors for the identity, a transposition or a three-cycle, respectively, by equation (4.10). These counts are the dimensions of the Markov matrix kernels. Remark 6.3 announces the remaining lengths $L\\ge 4$ for future work.",
+        "revision": "a070254ac5cc119d57e63bd564d501d52cf5699b",
+        "sha256": "8c77d57d0d289cbc68f0de541911950aafcc48fa16ec838a852e41123614ad30"
+      },
+      "state": "preparing",
+      "target_digest": "2851b965bfc9167ce92c9f0e3dd9cabe36f4315c6cf93f36c6a4edf049894e81"
+    }
+  }
 }
