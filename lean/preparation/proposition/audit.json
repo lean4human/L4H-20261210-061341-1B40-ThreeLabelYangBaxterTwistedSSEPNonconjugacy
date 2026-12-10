@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the lower endpoint L = 4 there are 3^4 configurations. Lengths below four lie outside the quantified range.",
+      "clause": "configuration-space",
+      "conclusion": "Both the row and column spaces of each matrix have the same configuration indices, with no restriction on label counts.",
+      "definitions": "Fin L → Fin 3 is the space of all functions from the L sites to the three labels 0, 1 and 2, which is the product X^L.",
+      "dependencies": "The configuration definition uses Mathlib finite index types and the function type, with the length bound imposed in the target.",
+      "hypotheses": "The natural-number length with lower bound 4 gives exactly the stated integer domain. Each site takes any label in X.",
+      "nonvacuity": "At every permitted L there are configurations, including the constant words using each of the three distinct labels.",
+      "quantifiers": "The target ranges over every natural length L satisfying 4 ≤ L and uses the full set of configurations at that length.",
+      "scope_and_credit": "Section 2.1, p. 3 defines the carrier for general N. Section 6.2, p. 21 specializes it to N = 3 for this example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the minimal ring the closing bond is (4,1). In Lean the last zero-based index L−1 has modular successor 0.",
+      "clause": "ordered-ring-bonds",
+      "conclusion": "The bonds in the construction run from each site to its successor, including the ordered bond from site L to site 1.",
+      "definitions": "Under the correspondence between zero-based and one-based site indices, modular succession implements the ordered pair of adjacent sites.",
+      "dependencies": "The successor uses modular arithmetic on natural numbers. The bound for the remainder follows from the existence of i : Fin L.",
+      "hypotheses": "For L ≥ 4 the modular successor of a site is distinct from that site, so the ordered pair has two distinct entries.",
+      "nonvacuity": "For each allowed length the ordinary bonds and the closing bond all occur in the finite sum over Fin L.",
+      "quantifiers": "The generator sums over every left index i : Fin L exactly once, corresponding to the paper’s L ordered bonds.",
+      "scope_and_credit": "Sections 2.1–2.2, pp. 3–4, and Section 6.1, p. 20, use this periodic bond convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first generator also uses this same rule on the closing bond. The input pairs (0,0) and (2,2) exchange with one another.",
+      "clause": "equation-6-12-update",
+      "conclusion": "The two outputs reproduce the nine columns of the matrix in (6.12) in the paper’s listed basis.",
+      "definitions": "The first output applies the permutation keyed by a to b, and the second applies the permutation keyed by b to a.",
+      "dependencies": "The explicit permutations use Mathlib Equiv.swap, and the first generator receives the constant bond rule fun _ => Eq612Markov.r.",
+      "hypotheses": "The three labels make a = 1 the identity branch and leave exactly 0 and 2 for the common swap branch.",
+      "nonvacuity": "For example, the rule sends (0,1) to (1,0) and fixes (0,2), so the rule specifies actual transitions and fixed pairs.",
+      "quantifiers": "The local rule takes any ordered input pair in Fin 3 × Fin 3. The first generator applies this rule at every bond.",
+      "scope_and_credit": "The authors give the three local permutations on p. 21 and the resulting nine-by-nine matrix as (6.12) on p. 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test i.val + 1 = L selects only the last zero-based index, whose successor is site 1 in the paper.",
+      "clause": "twisted-ssep-update",
+      "conclusion": "Function.update writes the two output labels at the two ordered sites and preserves every coordinate outside that pair.",
+      "definitions": "The internal rule returns (b,a). For the ordered pair (last, first) it returns (f b, f.symm a).",
+      "dependencies": "Equiv.Perm provides the inverse, nextSite supplies the wrapped index and two Function.update applications implement the local action.",
+      "hypotheses": "The only restriction on f is bijectivity of the three labels, which supplies f.symm as the inverse permutation.",
+      "nonvacuity": "Identity, the transposition of 0 and 2, and a three-cycle all belong to the quantified domain of twists.",
+      "quantifiers": "For each allowed L the target ranges over all Equiv.Perm (Fin 3), and the update accepts each bond and input configuration.",
+      "scope_and_credit": "Section 3.1, p. 7, specifies the interior exchange in (3.2) and the ordered twisted boundary in (3.3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A bond that fixes x contributes zero on the diagonal. Distinct bonds that yield the same successor each contribute their own term.",
+      "clause": "unit-rate-generators",
+      "conclusion": "The entry with row y and column x agrees with the column of the operator acting on the basis vector for x.",
+      "definitions": "Each term has the update indicator with input x and output y, minus the identity indicator when x = y.",
+      "dependencies": "The construction uses real-valued matrices, the finite sum over Fin L and classical decidability of configuration equality.",
+      "hypotheses": "Both generators use real coefficients and a unit contribution from each ordered bond, including the closing bond.",
+      "nonvacuity": "On an allowed ring there are L summands and a nonempty configuration index type. Both specified rules give total functions.",
+      "quantifiers": "For each row y and column x the sum contains exactly one term per left site i for either generator.",
+      "scope_and_credit": "Equations (2.1), (2.8)–(2.9), (3.1)–(3.3) and Section 6.1 specify the matrix convention and local contributions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes the endpoint L = 4 and the identity twist. Its negation would exhibit one length and one twist with a similarity.",
+      "clause": "matrix-nonconjugacy",
+      "conclusion": "Multiplying S M_r = M_f S on the right by T gives S M_r T = M_f. The target excludes every such similarity.",
+      "definitions": "The equations S * T = 1 and T * S = 1 specify a two-sided matrix inverse. The remaining equation specifies an intertwiner.",
+      "dependencies": "Matrix multiplication and the identity matrix come from Mathlib. The target uses the two explicit generators and an existential inverse.",
+      "hypotheses": "The two generators act on the same finite real configuration space. The potential conjugating matrix is otherwise arbitrary.",
+      "nonvacuity": "The length and twist domains contain L = 4 and the identity twist, and the configuration matrices admit an identity and hence invertible candidates.",
+      "quantifiers": "The outer universal quantifiers are over all L ≥ 4 and all twists f. The existential witnesses S and T are both inside the negation.",
+      "scope_and_credit": "Section 6.2 uses invariance of kernel dimension under conjugation, which establishes the intended sense of equivalence in Remark 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper settles L = 3 by sector counts. The frozen range starts at L = 4 and has no upper bound.",
+      "clause": "remaining-lengths",
+      "conclusion": "The pending coverage is the nonconjugacy proposition for every L ≥ 4 with the same three labels and both fixed generator definitions.",
+      "definitions": "The phrase “the result” in the source line refers to nonconjugacy of the equation (6.12) generator to every three-label twisted SSEP.",
+      "dependencies": "The scope follows from the preceding calculation and Remark 6.3 at the same version and page, together with the integer length convention.",
+      "hypotheses": "The classification of twists by cycle type in the length-three calculation leaves the domain of all permutations unchanged for the new range.",
+      "nonvacuity": "The first remaining length is 4, and there are six three-label permutations available at that length and every larger length.",
+      "quantifiers": "The integer lengths L > 2 split into the length 3 and the universal domain L ≥ 4 fixed here.",
+      "scope_and_credit": "Dabrowski, Poulain d’Andecy and Ragoucy prove the length-three case and announce the wider result in Remark 6.3 of arXiv:2602.18204v2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1eef132ea7fd19cfc6592c2613a0d1a837d188f56fa11da938a81608a7462465",
+  "repository": "lean4human/L4H-20261210-061341-1B40-ThreeLabelYangBaxterTwistedSSEPNonconjugacy",
+  "reviewer_operation": "site-review-wRkoJKHj7Ww-h5qI-qFHomfwtrrGz4X2pDb7M4NCqCo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete problem text in the frozen README and the decoded bilingual publication with arXiv:2602.18204v2, §2.1, equations (2.1), (2.8)–(2.9), (3.1)–(3.3), and §§6.1–6.2 through Remark 6.3. The anchored clauses cover the carrier, ordered bonds, both local rules, the unit-rate generator, the similarity quantifiers and the length restriction. For real square matrices complex similarity is equivalent to real similarity. If an invertible complex intertwiner is A + iB, A and B separately intertwine, and the real polynomial det(A + tB) is nonzero at the complex value i. Some real t therefore gives an invertible real intertwiner. The length-three calculation already supplies the omitted length, and the separate switching question in §7 has its own topic.",
+  "source_digest": "8c77d57d0d289cbc68f0de541911950aafcc48fa16ec838a852e41123614ad30",
+  "target_id": "proposition"
+}
