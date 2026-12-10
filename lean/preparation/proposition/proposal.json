@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L\\ge 4$ be an integer. Take a periodic ring with sites $1,\\ldots,L$, label set $X=\\{0,1,2\\}$ and configuration space $C=X^L$.",
+      "id": "configuration-space",
+      "lean_fragment": "abbrev Eq612Markov.Configuration (L : ℕ) := Fin L → Fin 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bond with left site $i$ is the ordered pair of sites $(i,i+1)$ for $i<L$, and the final bond is $(L,1)$.",
+      "id": "ordered-ring-bonds",
+      "lean_fragment": "def Eq612Markov.nextSite {L : ℕ} (i : Fin L) : Fin L :=\n  ⟨(i.val + 1) % L, Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the model in equation (6.12), let $s=(0\\;2)$ be the transposition of $0$ and $2$. Set $\\sigma_0=\\sigma_2=s$ and $\\sigma_1=\\mathrm{id}_X$. On every bond, including $(L,1)$, replace the ordered labels $(a,b)$ by\n$$\n\\check r(a,b)=(\\sigma_a(b),\\sigma_b(a)).\n$$",
+      "id": "equation-6-12-update",
+      "lean_fragment": "def Eq612Markov.localPerm (a b : Fin 3) : Fin 3 :=\n  if a = 1 then b else Equiv.swap (0 : Fin 3) 2 b\n\ndef Eq612Markov.r (a b : Fin 3) : Fin 3 × Fin 3 :=\n  (Eq612Markov.localPerm a b, Eq612Markov.localPerm b a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the twisted symmetric simple exclusion process, choose any permutation $f\\in\\operatorname{Sym}(X)$. On bonds $(i,i+1)$ with $i<L$, replace $(a,b)$ by $(b,a)$. On $(L,1)$, replace $(a,b)$ by $(f(b),f^{-1}(a))$. In both models a bond update changes only the two entries on that bond.",
+      "id": "twisted-ssep-update",
+      "lean_fragment": "def Eq612Markov.twistedRule {L : ℕ} (f : Equiv.Perm (Fin 3))\n    (i : Fin L) (a b : Fin 3) : Fin 3 × Fin 3 :=\n  if i.val + 1 = L then (f b, f.symm a) else (b, a)\n\ndef Eq612Markov.move {L : ℕ} (rule : Fin L → Fin 3 → Fin 3 → Fin 3 × Fin 3)\n    (i : Fin L) (x : Eq612Markov.Configuration L) : Eq612Markov.Configuration L :=\n  let j := Eq612Markov.nextSite i\n  let (a, b) := rule i (x i) (x j)\n  Function.update (Function.update x i a) j b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either model, let $U_i$ be the update on bond $i$. Its real Markov matrix $M$, with row $y$ and column $x$ indexed by configurations, is\n$$\nM_{y,x}=\\sum_{i=1}^L\\bigl(\\mathbf{1}_{U_i(x)=y}-\\mathbf{1}_{x=y}\\bigr).\n$$\nEach bond thus contributes its own unit-rate term. Denote the two matrices by $M_{\\check r}$ and $M_f$, respectively.",
+      "id": "unit-rate-generators",
+      "lean_fragment": "noncomputable def Eq612Markov.generator {L : ℕ}\n    (rule : Fin L → Fin 3 → Fin 3 → Fin 3 × Fin 3) :\n    Matrix (Eq612Markov.Configuration L) (Eq612Markov.Configuration L) ℝ := by\n  classical\n  exact fun y x => ∑ i : Fin L,\n    ((if Eq612Markov.move rule i x = y then (1 : ℝ) else 0) -\n      (if x = y then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $L\\ge 4$ and every $f\\in\\operatorname{Sym}(X)$, the Markov matrices $M_{\\check r}$ and $M_f$ are not similar. Equivalently, no invertible real matrix $S$ indexed by the configurations satisfies\n$$\nS M_{\\check r}=M_f S.\n$$",
+      "id": "matrix-nonconjugacy",
+      "lean_fragment": "def wishpool_target_prop : Prop := by\n  classical\n  exact ∀ L : ℕ, 4 ≤ L → ∀ f : Equiv.Perm (Fin 3),\n    ¬ ∃ S T : Matrix (Eq612Markov.Configuration L) (Eq612Markov.Configuration L) ℝ,\n      S * T = 1 ∧ T * S = 1 ∧\n        S * Eq612Markov.generator (L := L) (fun _ => Eq612Markov.r) =\n          Eq612Markov.generator (Eq612Markov.twistedRule (L := L) f) * S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "§6.2, Remark 6.3, printed and PDF p. 22. The last sentence announces the result for $L>2$. The preceding calculation proves the case $L=3$, leaving $L\\ge 4$ to this problem.",
+      "id": "remaining-lengths",
+      "lean_fragment": "  exact ∀ L : ℕ, 4 ≤ L → ∀ f : Equiv.Perm (Fin 3),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a070254ac5cc119d57e63bd564d501d52cf5699b",
+  "reading": {
+    "en": {
+      "contribution": "This target formulates the remaining lengths of the authors’ nonconjugacy claim for all three-label twists. It specifies the local rules, the periodic boundary and the unit-rate matrices so that proofs can address the full similarity question.",
+      "credit": "Mathieu Dabrowski, Loïc Poulain d’Andecy and Eric Ragoucy give the model in §6.2 and prove nonconjugacy at length three. Their Remark 6.3 in arXiv:2602.18204v2, p. 22 announces the result for all integer lengths greater than two.",
+      "motivation": "The example in equation (6.12) tests whether periodic Markov models from more general set-theoretical Yang–Baxter solutions can still be related by similarity to twisted symmetric simple exclusion processes.",
+      "statement": "Prove that for every $L\\ge 4$ and every $f\\in\\operatorname{Sym}(X)$, the Markov matrices $M_{\\check r}$ and $M_f$ are not similar. Equivalently, no invertible real matrix $S$ indexed by the configurations satisfies\n$$\nS M_{\\check r}=M_f S.\n$$",
+      "title": "Nonconjugacy of the three-label Yang–Baxter model to twisted SSEP for rings of length at least four"
+    },
+    "zh": {
+      "contribution": "本题固定作者预告结论中余下的格点数范围，并对每个三标签扭转置换断言不共轭。周期边界、两种局部更新和单位速率生成矩阵均已明确给出。",
+      "credit": "Mathieu Dabrowski、Loïc Poulain d’Andecy 和 Eric Ragoucy 在第 6.2 节给出模型并证明三格点时的不共轭结论。arXiv:2602.18204v2 第 22 页的评注 6.3 预告对所有大于二的整数格点数成立。",
+      "motivation": "式 (6.12) 的例子用来考察更一般的集合论 Yang–Baxter 解所产生的周期马尔可夫模型，是否仍可经矩阵相似变换化成扭转对称简单排斥过程。",
+      "statement": "证明对每个 $L\\ge 4$ 和每个 $f\\in\\operatorname{Sym}(X)$，马尔可夫矩阵 $M_{\\check r}$ 与 $M_f$ 均不相似。等价地，不存在以构型为指标的可逆实矩阵 $S$ 使得\n$$\nS M_{\\check r}=M_f S.\n$$",
+      "title": "至少四格点的三标签 Yang–Baxter 模型与扭转对称简单排斥过程不共轭"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061341-1B40-ThreeLabelYangBaxterTwistedSSEPNonconjugacy",
+  "review_scope": {
+    "boundary_cases": "At L = 4 the formulas give four ordered bonds. The final bond wraps to the first site, and the identity, transpositions and three-cycles are all within scope.",
+    "correspondence": {
+      "conclusion": "For every allowed length and twist there is no invertible real matrix intertwining the two generators in the indicated direction.",
+      "correspondence": "Lean uses zero-based finite indices and the same ordered bonds, with real matrix entries and a two-sided inverse witness. This is equivalent to similarity of the specified matrices.",
+      "definitions": "The frozen carrier, ordered bonds, equation (6.12) local map, twisted boundary rule and generator entries follow Sections 2.1, 3.1 and 6.1–6.2.",
+      "hypotheses": "Both models use three labels on a periodic ring of length at least four. The twist ranges over all permutations of the label set.",
+      "reviewer": "site-review-wRkoJKHj7Ww-h5qI-qFHomfwtrrGz4X2pDb7M4NCqCo",
+      "scope": "The authors establish the length-three case and announce the rest. The Outlook separately asks for a reachability criterion under switches of two twists.",
+      "source_statement": "The frozen statement expresses the remaining part of the claim announced in §6.2, Remark 6.3, p. 22 of arXiv:2602.18204v2."
+    },
+    "dependencies": "The target imports Mathlib for finite types, permutations, real matrices and finite sums. The two generators and the target are defined in the frozen file.",
+    "domains": "Lengths are natural numbers at least four, labels comprise Fin 3, and both matrix axes are indexed by the full space of configurations Fin L → Fin 3.",
+    "nonvacuity": "At each allowed length there are configurations, a full symmetric group of twists, and invertible candidate matrices. The claim excludes similarities for the two specific matrices.",
+    "preparer": "site-publication-a070254ac5cc119d57e63bd564d501d52cf5699b",
+    "reviewer": "site-review-wRkoJKHj7Ww-h5qI-qFHomfwtrrGz4X2pDb7M4NCqCo",
+    "source_sha256": "8c77d57d0d289cbc68f0de541911950aafcc48fa16ec838a852e41123614ad30",
+    "target_digest": "2851b965bfc9167ce92c9f0e3dd9cabe36f4315c6cf93f36c6a4edf049894e81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mathieu Dabrowski",
+      "Loïc Poulain d’Andecy",
+      "Eric Ragoucy"
+    ],
+    "locator": "§6.2, Remark 6.3, printed and PDF p. 22. The last sentence announces the result for $L>2$. The preceding calculation proves the case $L=3$, leaving $L\\ge 4$ to this problem.",
+    "path": "README.md",
+    "prior_credit": "Dabrowski, Poulain d’Andecy and Ragoucy prove nonconjugacy at $L=3$ in §6.2, p. 22. The model from equation (6.12) has $7$ sectors. The twisted SSEP has $10$, $5$ or $3$ sectors for the identity, a transposition or a three-cycle, respectively, by equation (4.10). These counts are the dimensions of the Markov matrix kernels. Remark 6.3 announces the remaining lengths $L\\ge 4$ for future work.",
+    "revision": "a070254ac5cc119d57e63bd564d501d52cf5699b",
+    "sha256": "8c77d57d0d289cbc68f0de541911950aafcc48fa16ec838a852e41123614ad30"
+  },
+  "source_digest": "8c77d57d0d289cbc68f0de541911950aafcc48fa16ec838a852e41123614ad30",
+  "sources": {
+    "README.md": {
+      "sha256": "8c77d57d0d289cbc68f0de541911950aafcc48fa16ec838a852e41123614ad30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev Eq612Markov.Configuration (L : ℕ) := Fin L → Fin 3\n\ndef Eq612Markov.nextSite {L : ℕ} (i : Fin L) : Fin L :=\n  ⟨(i.val + 1) % L, Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩\n\ndef Eq612Markov.localPerm (a b : Fin 3) : Fin 3 :=\n  if a = 1 then b else Equiv.swap (0 : Fin 3) 2 b\n\ndef Eq612Markov.r (a b : Fin 3) : Fin 3 × Fin 3 :=\n  (Eq612Markov.localPerm a b, Eq612Markov.localPerm b a)\n\ndef Eq612Markov.twistedRule {L : ℕ} (f : Equiv.Perm (Fin 3))\n    (i : Fin L) (a b : Fin 3) : Fin 3 × Fin 3 :=\n  if i.val + 1 = L then (f b, f.symm a) else (b, a)\n\ndef Eq612Markov.move {L : ℕ} (rule : Fin L → Fin 3 → Fin 3 → Fin 3 × Fin 3)\n    (i : Fin L) (x : Eq612Markov.Configuration L) : Eq612Markov.Configuration L :=\n  let j := Eq612Markov.nextSite i\n  let (a, b) := rule i (x i) (x j)\n  Function.update (Function.update x i a) j b\n\nnoncomputable def Eq612Markov.generator {L : ℕ}\n    (rule : Fin L → Fin 3 → Fin 3 → Fin 3 × Fin 3) :\n    Matrix (Eq612Markov.Configuration L) (Eq612Markov.Configuration L) ℝ := by\n  classical\n  exact fun y x => ∑ i : Fin L,\n    ((if Eq612Markov.move rule i x = y then (1 : ℝ) else 0) -\n      (if x = y then 1 else 0))\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ L : ℕ, 4 ≤ L → ∀ f : Equiv.Perm (Fin 3),\n    ¬ ∃ S T : Matrix (Eq612Markov.Configuration L) (Eq612Markov.Configuration L) ℝ,\n      S * T = 1 ∧ T * S = 1 ∧\n        S * Eq612Markov.generator (L := L) (fun _ => Eq612Markov.r) =\n          Eq612Markov.generator (Eq612Markov.twistedRule (L := L) f) * S\n",
+    "state": "preparing",
+    "target_digest": "2851b965bfc9167ce92c9f0e3dd9cabe36f4315c6cf93f36c6a4edf049894e81"
+  },
+  "target_id": "proposition"
+}
